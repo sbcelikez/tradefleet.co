@@ -19,7 +19,7 @@
    LAYOUT: full-bleed hero scene, tour tickets, trip planner calendar + cart drawer, contact, footer */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1526);--bg2:light-dark(#eef5f7,#111e33);--ink:light-dark(#14213a,#e8eef8);--mut:light-dark(#4d5b73,#a9b6cc);--line:light-dark(#d6e0ea,#243553);--cob:light-dark(#1d4fa3,#6f9bea);--cobf:#1d4fa3;--tq:#13979a;--red:#d8402f;--card:light-dark(#ffffff,#13213a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
 h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
@@ -49,17 +49,25 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#home"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1d4fa3"/><path d="M20 6c5 6 5 22 0 28-5-6-5-22 0-28z" fill="#13979a"/><path d="M6 20c6-5 22-5 28 0-6 5-22 5-28 0z" fill="#fff" opacity=".9"/><circle cx="20" cy="20" r="4" fill="#d8402f"/></svg><span>Anatolian Express<small>Faith &amp; heritage tours of Türkiye</small></span></a>
-  <nav class="nav" aria-label="Main"><a href="#tours">Tours</a><a href="#planner">Plan your dates</a><a href="#services">What we handle</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+  <nav class="nav" aria-label="Main"><a href="#tours">Tours</a><a href="#planner">Plan your dates</a><a href="#pricing">Pricing</a><a href="#pastors">Pastors &amp; churches</a><a href="#contact">Contact</a></nav>
   <button class="btn cartbtn" id="openCart" aria-label="Open cart">Cart <b id="cartCount">0</b></button>
 </div></header>
 
 <style>
-.hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:#fff;overflow:hidden;background:#1d4fa3}
+.hero{position:relative;min-height:min(86vh,760px);height:min(86vh,760px);display:grid;align-items:end;color:#fff;overflow:hidden;background:#1d4fa3}
 .hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
 .hero .hp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,26,54,.15) 0%,rgba(12,26,54,.1) 40%,rgba(12,26,54,.78) 100%)}
-.hero .txt{position:relative;padding:0 max(5vw,16px) clamp(36px,6vw,80px);max-width:1240px;margin:0 auto;width:100%}
-.hero h1{font-size:clamp(38px,6.4vw,76px);max-width:13ch;text-shadow:0 2px 24px rgba(10,20,50,.45)}
+.slides{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}.slides::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;scroll-snap-align:start;display:grid;align-items:end}
+.hero .txt{position:relative;padding:0 max(5vw,16px) clamp(84px,9vw,120px);max-width:1240px;margin:0 auto;width:100%}
+.kick{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px);padding:5px 12px;border-radius:99px;font-weight:800;font-size:14px;margin-bottom:12px}
+.hero .h1{font-size:clamp(38px,6.4vw,76px);max-width:14ch;text-shadow:0 2px 24px rgba(10,20,50,.45)}
+.sctl{position:absolute;left:0;right:0;bottom:clamp(20px,3vw,34px);display:flex;justify-content:center;align-items:center;gap:12px;z-index:2}
+.sctl>button{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(12,26,54,.35);color:#fff;font-size:22px;cursor:pointer}
+.dots{display:flex;gap:4px}.dots button{width:30px;height:44px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.dots button::after{content:"";width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.45)}.dots button[aria-current=true]::after{background:#fff}
+.hero h1,.hero .h1{font-size:clamp(38px,6.4vw,76px);max-width:13ch;text-shadow:0 2px 24px rgba(10,20,50,.45)}
 .hero p{font-size:clamp(17px,1.6vw,20px);max-width:46ch;text-shadow:0 1px 12px rgba(10,20,50,.6)}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 .hero .btn.ghost{color:#fff}
@@ -68,7 +76,7 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 .bal{animation:float 9s ease-in-out infinite}.bal.b2{animation-duration:12s}.bal.b3{animation-duration:10s;animation-delay:-4s}
 @keyframes float{50%{transform:translateY(-14px)}}
 </style>
-<section class="hero" id="home">
+<section data-v="home" class="hero" id="home">
 <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
  <defs>
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3f86"/><stop offset=".45" stop-color="#4f7fc1"/><stop offset=".75" stop-color="#f3b38a"/><stop offset="1" stop-color="#ffd9a3"/></linearGradient>
@@ -91,15 +99,28 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
  <path d="M0 790 C300 760 600 800 900 780 S1400 770 1600 790 V900H0z" fill="#8a5a3f"/>
  <rect y="760" width="1600" height="140" fill="#0c1a36" opacity=".38"/>
 </svg>
-<img class="hp" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Cappadocia_balloon_trip%2C_Ortahisar_Castle_%2811893715185%29.jpg/1920px-Cappadocia_balloon_trip%2C_Ortahisar_Castle_%2811893715185%29.jpg" alt="Hot-air balloons over Ortahisar Castle in Cappadocia at sunrise" onerror="this.remove()">
-<div class="shade"></div>
-<div class="txt">
-  <h1>Walk where the early church was born</h1>
-  <p>Private, fully guided journeys to the Seven Churches of Revelation, Ephesus and the House of the Virgin Mary — with Cappadocia's balloon skies and Istanbul's bazaars when you're ready for more. We handle everything from the moment you land.</p>
-  <div class="cta"><a class="btn red" href="#tours">See the tours</a><a class="btn ghost" href="#planner">Plan my dates</a></div>
-  <div class="facts"><span>Departures 365 days a year</span><span>Private guides &amp; transfers</span><span>Book 2 tours, save 10% — each extra tour adds 5%</span></div>
-</div>
+<div class="slides" id="slides" aria-roledescription="carousel" aria-label="Featured journeys"><div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 6"><img class="hp" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Ephesus_Celsus_Library_Fa%C3%A7ade.jpg/1920px-Ephesus_Celsus_Library_Fa%C3%A7ade.jpg" alt="The Library of Celsus in Ephesus" fetchpriority="high" onerror="this.remove()"><div class="shade"></div><div class="txt"><span class="kick">Faith journeys · Türkiye</span><h1>Walk where the early church was born</h1><p>Private, fully guided journeys to the Seven Churches of Revelation, Ephesus and the House of the Virgin Mary. We handle everything from the moment you land.</p><div class="cta"><a class="btn red" href="#tours">See the tours</a><a class="btn ghost" href="#planner">Plan my dates</a></div></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 6"><img class="hp" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/TR_Pamukkale_Laodicea_asv2020-02_img11.jpg/1920px-TR_Pamukkale_Laodicea_asv2020-02_img11.jpg" alt="Columned street of Laodicea" loading="lazy" onerror="this.remove()"><div class="shade"></div><div class="txt"><span class="kick">Revelation 2–3 · 6 days · from $899</span><h2 class="h1">The Seven Churches of Revelation</h2><p>Smyrna, Pergamum, Thyatira, Sardis, Philadelphia, Laodicea and Ephesus — all seven letters, read where they were first received.</p><div class="cta"><button class="btn red" data-addslide="seven">Add to trip</button><a class="btn ghost" href="#tours">Day-by-day plan</a></div></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 6"><img class="hp" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/House_of_the_Virgin_Mary_%2813951299641%29_%28cropped%29.jpg/1920px-House_of_the_Virgin_Mary_%2813951299641%29_%28cropped%29.jpg" alt="The House of the Virgin Mary" loading="lazy" onerror="this.remove()"><div class="shade"></div><div class="txt"><span class="kick">Ephesus · 4 days · from $990</span><h2 class="h1">Ephesus &amp; the House of the Virgin Mary</h2><p>Three unhurried days where Paul preached and where tradition says Mary spent her final years, with a quiet afternoon on Mount Koressos.</p><div class="cta"><button class="btn red" data-addslide="ephesus">Add to trip</button><a class="btn ghost" href="#tours">See the itinerary</a></div></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 6"><img class="hp" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Saint-John_in_Ephesus_%286%29.JPG/1920px-Saint-John_in_Ephesus_%286%29.JPG" alt="Ruins of the Basilica of St. John" loading="lazy" onerror="this.remove()"><div class="shade"></div><div class="txt"><span class="kick">For pastors &amp; church groups</span><h2 class="h1">Bring your congregation to the Bible lands</h2><p>A pilgrimage built around your church: Scripture at every stop, time for worship, and a planner who handles every detail for you.</p><div class="cta"><a class="btn red" href="#pastors">For pastors &amp; churches</a><a class="btn ghost" href="#pastors-form">Request a group plan</a></div></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 6"><img class="hp" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Cappadocia_balloon_trip%2C_Ortahisar_Castle_%2811893715185%29.jpg/1920px-Cappadocia_balloon_trip%2C_Ortahisar_Castle_%2811893715185%29.jpg" alt="Hot-air balloons over Ortahisar Castle in Cappadocia" loading="lazy" onerror="this.remove()"><div class="shade"></div><div class="txt"><span class="kick">Add-on · 3 days</span><h2 class="h1">Sunrise over Cappadocia</h2><p>Float above fairy chimneys, then step into rock-cut churches and the underground cities of the early Christians.</p><div class="cta"><button class="btn red" data-addslide="cappa">Add to trip</button><a class="btn ghost" href="#tours">Learn more</a></div></div></div><div class="slide" role="group" aria-roledescription="slide" aria-label="6 of 6"><img class="hp" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Hagia_Sophia_%28228968325%29.jpeg/1920px-Hagia_Sophia_%28228968325%29.jpeg" alt="Hagia Sophia in Istanbul" loading="lazy" onerror="this.remove()"><div class="shade"></div><div class="txt"><span class="kick">Add-on · 4 days</span><h2 class="h1">Istanbul, where two continents meet</h2><p>Hagia Sophia, the Chora mosaics, a Bosphorus cruise — and the Grand Bazaar with a guide who knows the honest shops.</p><div class="cta"><button class="btn red" data-addslide="ist">Add to trip</button><a class="btn ghost" href="#tours">Learn more</a></div></div></div></div>
+<div class="sctl"><button id="sPrev" aria-label="Previous slide">‹</button><div class="dots" id="dots"><button aria-label="Slide 1" data-dot="0"></button><button aria-label="Slide 2" data-dot="1"></button><button aria-label="Slide 3" data-dot="2"></button><button aria-label="Slide 4" data-dot="3"></button><button aria-label="Slide 5" data-dot="4"></button><button aria-label="Slide 6" data-dot="5"></button></div><button id="sNext" aria-label="Next slide">›</button></div>
 </section>
+
+<style>
+.catbar{background:var(--cobf);color:#fff}
+.catbar .wrap{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);max-width:none;scrollbar-width:thin}
+.catbar a{flex:none;color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:10px 16px;border-radius:99px;border:1.5px solid rgba(255,255,255,.35);white-space:nowrap}
+.catbar a:hover,.catbar a.hi{background:#fff;color:#1d4fa3}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;padding:22px max(5vw,16px);max-width:1240px;margin:0 auto}
+.trust div{display:flex;gap:12px;align-items:center;font-weight:600;font-size:15px}
+.trust b{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);color:var(--cob);font:20px Marcellus,serif}
+</style>
+<nav class="catbar" data-v="home" aria-label="Tour categories"><div class="wrap">
+  <a href="#tours" data-cat="faith">Biblical tours</a><a href="#tours" data-cat="seven">Seven Churches of Revelation</a><a href="#tours" data-cat="ephesus">Ephesus &amp; Virgin Mary</a><a href="#tours" data-cat="addon">Cappadocia &amp; Istanbul</a><a class="hi" href="#pastors">For pastors &amp; churches</a><a href="#planner">Build my own trip</a>
+</div></nav>
+<div class="trust" data-v="home">
+  <div><b>365</b>Tours run every day of the year</div>
+  <div><b>1:1</b>Private guide and vehicle for your party</div>
+  <div><b>%</b>Combine tours: 10% off, +5% per extra tour</div>
+  <div><b>✈</b>Bring your own flights or let us book them</div>
+</div>
 
 <style>
 .tours{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px;margin-top:26px}
@@ -115,10 +136,15 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 .tk summary{cursor:pointer;font-weight:800;min-height:40px;display:flex;align-items:center;color:var(--cob)}
 .tk ol{padding-left:20px;margin:4px 0 12px}.tk ol li{margin-bottom:8px}.tk ul.inc{columns:2 220px;padding-left:18px;margin:6px 0 10px;font-size:15px}
 .tk .added{color:var(--tq);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips button{min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Nunito Sans",sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tk .badges{position:absolute;right:14px;top:14px;display:flex;gap:6px}.tk .badges span{background:#14213a;color:#fff;font-weight:800;font-size:12px;padding:5px 10px;border-radius:99px}.tk .badges span.air{background:#d8402f}
+.tk.flash{outline:3px solid var(--red);outline-offset:4px;transition:outline-color 1s}
 </style>
-<section class="band" id="tours"><div class="wrap">
+<section data-v="home" class="band" id="tours"><div class="wrap">
   <h2>Choose your journeys</h2>
   <p class="muted" style="max-width:68ch">Every tour is private: your own licensed English-speaking guide, your own vehicle, your own pace. Add several to your cart and we stitch them into one seamless trip — the more you combine, the more you save.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter tours"><button data-f="all" aria-pressed="true">All tours</button><button data-f="faith" aria-pressed="false">Biblical &amp; faith</button><button data-f="addon" aria-pressed="false">Cappadocia &amp; Istanbul</button></div>
   <div class="tours" id="tourList"></div>
 </div></section>
 
@@ -132,7 +158,7 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 .gal img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;display:block}
 .gal figcaption{font-size:14px;opacity:.85;margin-top:6px}
 </style>
-<section class="band svc" id="services"><div class="wrap">
+<section data-v="home" class="band svc" id="services"><div class="wrap">
   <h2>One agency, the whole journey</h2>
   <p style="max-width:70ch;opacity:.92">Anatolian Express and our local partners in Türkiye — licensed guides, hand-picked hotels and private drivers — take care of every detail as one package, so all you bring is your passport and your curiosity.</p>
   <div class="grid">
@@ -180,7 +206,7 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 .sw{display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;margin:4px 0 12px}.sw input{width:22px;min-height:22px;height:22px}
 @media(max-width:480px){.leg .ctr{grid-template-columns:1fr 1fr}.leg .ctr .ib{grid-column:auto}}
 </style>
-<section class="band" id="planner" style="background:var(--bg2)"><div class="wrap">
+<section data-v="home" class="band" id="planner" style="background:var(--bg2)"><div class="wrap">
   <h2>Design your trip, day by day</h2>
   <p class="muted" style="max-width:70ch">Pick the day you land in Türkiye, then add tours. We chain them back-to-back automatically — or switch chaining off and set each tour's start date yourself. Tours run every day of the year.</p>
   <div class="plan">
@@ -213,7 +239,7 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .notes div{border-top:3px solid var(--tq);padding-top:12px}
 </style>
-<section class="band" id="pricing"><div class="wrap">
+<section data-v="home" class="band" id="pricing"><div class="wrap">
   <h2>Combine tours, save more</h2>
   <p class="muted" style="max-width:68ch">Discounts apply automatically in your cart to every tour package in your booking.</p>
   <div class="tiers"><div class="tier"><b>0%</b>1 tour</div><div class="tier"><b>10%</b>2 tours</div><div class="tier"><b>15%</b>3 tours</div><div class="tier hi"><b>20%</b>4 tours</div><div class="tier"><b>+5%</b>every tour after</div></div>
@@ -223,6 +249,92 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
     <div><h3>Pay the way you prefer</h3><p class="muted">Credit or debit card through Stripe's secure checkout, or a bank transfer (ACH or wire) to our Wise USD account. Sales are handled by Tradefleet LLC, a Wyoming company.</p></div>
   </div>
 </div></section>
+
+<style>
+.ph{position:relative;min-height:min(70vh,600px);display:grid;align-items:end;color:#fff;background:#14213a;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,26,54,.2),rgba(12,26,54,.85))}
+.ph .txt{position:relative;padding:clamp(40px,6vw,80px) max(5vw,16px);max-width:1240px;margin:0 auto;width:100%}
+.ph h1{font-size:clamp(36px,5.6vw,64px);max-width:16ch}.ph p{font-size:clamp(17px,1.6vw,20px);max-width:56ch}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:24px}
+.why div{border-top:4px solid var(--c,var(--cob));padding-top:14px}.why h3{font-size:21px}.why p{margin:0;color:var(--mut)}
+.scr{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}.scr th,.scr td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}.scr th{font-size:13px;color:var(--mut)}
+.scr td:first-child{font:19px Marcellus,serif;white-space:nowrap}.scr td:nth-child(2){font-weight:800;color:var(--cob);white-space:nowrap}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}.faq summary{cursor:pointer;font-weight:800;font-size:17px;min-height:52px;display:flex;align-items:center;gap:10px;list-style:none}
+.faq summary::before{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;color:var(--cob)}.faq details[open] summary::before{content:"−"}
+.faq p{margin:0 0 14px 38px;color:var(--mut);max-width:72ch}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;counter-reset:st;margin-top:20px}
+.steps3 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}.steps3 div::before{counter-increment:st;content:counter(st);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font:18px Marcellus,serif;margin-bottom:8px}
+.cks{display:flex;flex-wrap:wrap;gap:8px}.cks label{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:600;cursor:pointer;margin:0}.cks input{width:18px;min-height:18px;height:18px}
+@media(max-width:600px){.scr thead{display:none}.scr tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.scr td{border:0;padding:2px 0}}
+</style>
+<div id="pastors" data-v="pastors" hidden>
+<section class="ph">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Acropolis_-_Bergama_%28Pergamon%29_-_Turkey_-_10_%285747249729%29.jpg/1920px-Acropolis_-_Bergama_%28Pergamon%29_-_Turkey_-_10_%285747249729%29.jpg" alt="The theatre and acropolis of ancient Pergamum" onerror="this.remove()"><div class="shade"></div>
+  <div class="txt"><span class="kick">For pastors &amp; church leaders</span><h1>Lead your church on a pilgrimage through Türkiye</h1>
+  <p>Much of the New Testament was written to or from the cities of today's Türkiye — Galatians, Ephesians, Colossians, Philemon, the letters to Timothy, 1 Peter and the seven letters of Revelation. Bring your congregation to read them where they were first received. We plan and carry every detail; you shepherd your people.</p>
+  <div class="cta"><a class="btn red" href="#pastors-form">Request a group plan</a><a class="btn ghost" href="https://wa.me/17027898501?text=Hello%2C%20I%27m%20a%20pastor%20and%20would%20like%20to%20plan%20a%20church%20trip%20to%20T%C3%BCrkiye." target="_blank" rel="noopener">Talk on WhatsApp</a></div></div>
+</section>
+<section class="band"><div class="wrap">
+  <h2>A pilgrimage, not a vacation</h2>
+  <p class="muted" style="max-width:70ch">Every church group trip is private and built around your congregation's calling, pace and budget.</p>
+  <div class="why">
+    <div style="--c:var(--cob)"><h3>Built around your church</h3><p>Morning devotions on site, time to pray and sing together, and space in the schedule for your own teaching. You set the spiritual rhythm; we set the logistics around it.</p></div>
+    <div style="--c:var(--tq)"><h3>Scripture at every stop</h3><p>We give you a reading plan that pairs each site with its passages, so you can preach Revelation 3 in Laodicea and Acts 19 in the theatre of Ephesus.</p></div>
+    <div style="--c:var(--red)"><h3>All logistics carried</h3><p>Hotels, private coach or minibus, licensed English-speaking guides, entrance fees, meals and airport welcome. Group flights from your home airport on request.</p></div>
+    <div style="--c:#c48a12"><h3>Help for first-time leaders</h3><p>Never led a trip? We draft the itinerary with you, give you a trip summary to share with your congregation, and answer travelers' questions directly.</p></div>
+    <div style="--c:var(--cob)"><h3>Each traveler pays directly</h3><p>Members can pay us individually by card through Stripe or by bank transfer through Wise, so you never have to collect or hold anyone's money.</p></div>
+    <div style="--c:var(--tq)"><h3>Leader benefits</h3><p>We value the work of gathering a group. Ask us about pricing for group leaders and for travelers who sign up together.</p></div>
+  </div>
+</div></section>
+<section class="band" style="background:var(--bg2)"><div class="wrap">
+  <h2>Where the Word was first read</h2>
+  <p class="muted" style="max-width:70ch">The reading plan we prepare for your group, site by site.</p>
+  <table class="scr"><thead><tr><th>Site</th><th>Read</th><th>What you'll see</th></tr></thead><tbody>
+  <tr><td>Ephesus</td><td>Rev 2:1–7 · Acts 19 · Ephesians</td><td>Curetes Street, the Library of Celsus and the Great Theatre where the silversmiths' riot broke out.</td></tr>
+  <tr><td>Smyrna</td><td>Rev 2:8–11</td><td>The Roman agora of İzmir, city of Bishop Polycarp, martyred for refusing to deny Christ.</td></tr>
+  <tr><td>Pergamum</td><td>Rev 2:12–17</td><td>The acropolis and steep theatre, the altar terrace of Zeus and the Red Basilica.</td></tr>
+  <tr><td>Thyatira</td><td>Rev 2:18–29 · Acts 16:14</td><td>The colonnaded remains of the trading town of guilds — home of Lydia, seller of purple.</td></tr>
+  <tr><td>Sardis</td><td>Rev 3:1–6</td><td>The Temple of Artemis, the bath-gymnasium and one of the largest ancient synagogues ever found.</td></tr>
+  <tr><td>Philadelphia</td><td>Rev 3:7–13</td><td>The standing piers of a Byzantine basilica in modern Alaşehir.</td></tr>
+  <tr><td>Laodicea</td><td>Rev 3:14–22 · Col 4:13–16</td><td>Colonnaded streets, churches and the water pipes behind "neither cold nor hot".</td></tr>
+  <tr><td>Hierapolis</td><td>Col 4:13</td><td>The city linked to the Apostle Philip, above the white terraces of Pamukkale.</td></tr>
+  <tr><td>Selçuk</td><td>John 19:26–27 · Revelation 1:9</td><td>The Basilica of St. John and the House of the Virgin Mary on Mount Koressos.</td></tr>
+  </tbody></table>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>From first conversation to departure</h2>
+  <div class="steps3">
+    <div><h3>Tell us about your church</h3><p class="muted" style="margin:0">Group size, season, length and what you want your people to take home.</p></div>
+    <div><h3>Receive your draft plan</h3><p class="muted" style="margin:0">A day-by-day itinerary with a per-person land price, plus a group flight quote if you want one.</p></div>
+    <div><h3>Invite your congregation</h3><p class="muted" style="margin:0">Share the trip summary; travelers register and pay us directly by card or bank transfer.</p></div>
+    <div><h3>Travel together</h3><p class="muted" style="margin:0">We meet you at the airport and stay with you until the last transfer home.</p></div>
+  </div>
+  <h2 style="margin-top:46px">Questions pastors ask us</h2>
+  <div class="faq">
+    <details><summary>I've never led a trip abroad. Can you help?</summary><p>Yes. We plan the itinerary with you, prepare a summary you can share with your church, and answer your travelers' practical questions about passports, packing and payments directly, so you can focus on leading.</p></details>
+    <details><summary>Can the program be customized for our church?</summary><p>Every group trip is private, so the days, pace and emphasis are yours to shape. Combine the Seven Churches with Ephesus, Cappadocia or Istanbul, add rest days, or set aside time for worship and teaching.</p></details>
+    <details><summary>How big can our group be?</summary><p>From a small team to a full coach. Smaller groups travel in a private minibus and larger groups in a private coach, always with your own licensed guide.</p></details>
+    <details><summary>Do you arrange the flights?</summary><p>Your choice. We can quote and book group fares from your home airport, or your travelers can buy their own tickets and we meet them on arrival. Flights are always priced separately from the land package.</p></details>
+    <details><summary>Can we hold worship services during the trip?</summary><p>Yes. We build time into the schedule for devotions, prayer and your own services, and choose quiet spots at the sites where your group can read Scripture together.</p></details>
+    <details><summary>When is the best time to go?</summary><p>Spring (March–June) and autumn (September–November) are the most comfortable for walking the sites. Tours run every day of the year, and winter brings lower prices and quieter sites.</p></details>
+    <details><summary>How do payments work for a group?</summary><p>Each traveler can pay us directly by credit card through Stripe or by bank transfer to our Wise USD account. Payments go to Tradefleet LLC, the US company that sells our tours.</p></details>
+  </div>
+</div></section>
+<section class="band" id="pastors-form" style="background:var(--bg2)"><div class="wrap">
+  <h2>Request a church group plan</h2>
+  <p class="muted" style="max-width:66ch">Tell us a little about your church and we'll reply with a draft itinerary and per-person price.</p>
+  <form class="panel" id="gform" novalidate style="max-width:860px">
+    <div class="two"><div class="f"><label for="gn">Your name</label><input id="gn" autocomplete="name"></div><div class="f"><label for="gc">Church or ministry</label><input id="gc" autocomplete="organization"></div></div>
+    <div class="two"><div class="f"><label for="ge">Email</label><input id="ge" type="email" autocomplete="email"></div><div class="f"><label for="gp">Phone / WhatsApp</label><input id="gp" type="tel" autocomplete="tel"></div></div>
+    <div class="two"><div class="f"><label for="gs">Estimated group size</label><select id="gs"><option>6–10</option><option selected>11–20</option><option>21–35</option><option>36–50</option><option>50+</option></select></div><div class="f"><label for="gw">Preferred season</label><input id="gw" placeholder="e.g. April 2027 or autumn 2027"></div></div>
+    <div class="two"><div class="f"><label for="gl">Trip length</label><select id="gl"><option>About 1 week</option><option selected>8–10 days</option><option>11–14 days</option><option>Not sure yet</option></select></div><div class="f"><label for="gf">Flights</label><select id="gf"><option>Please quote group flights</option><option>Travelers will book their own</option><option>Not sure yet</option></select></div></div>
+    <div class="f"><label>Interested in</label><div class="cks" id="gi"><label><input type="checkbox" value="Seven Churches of Revelation" checked>Seven Churches</label><label><input type="checkbox" value="Ephesus & House of the Virgin Mary" checked>Ephesus &amp; Virgin Mary</label><label><input type="checkbox" value="Cappadocia">Cappadocia</label><label><input type="checkbox" value="Istanbul">Istanbul</label></div></div>
+    <div class="f"><label for="gm">Anything else we should know?</label><textarea id="gm" rows="4" placeholder="Teaching focus, mobility needs, budget, dates to avoid…"></textarea></div>
+    <button class="btn red" type="submit">Prepare my request</button>
+    <div class="ok" id="gok"></div>
+  </form>
+</div></section>
+</div>
 
 <style>
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;margin-top:22px}
@@ -312,19 +424,19 @@ const CONFIG = {
   seasons: [ {name:"Winter (low season)", months:[12,1,2], f:1}, {name:"Spring (high season)", months:[3,4,5,6], f:1}, {name:"Summer (peak heat)", months:[7,8], f:1}, {name:"Autumn (high season)", months:[9,10,11], f:1} ]
 };
 const TOURS = [
- {id:"seven", photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Acropolis_-_Bergama_%28Pergamon%29_-_Turkey_-_10_%285747249729%29.jpg/1280px-Acropolis_-_Bergama_%28Pergamon%29_-_Turkey_-_10_%285747249729%29.jpg|Theatre and acropolis of ancient Pergamum", name:"Seven Churches of Revelation", days:6, nights:5, price:899, color:"#1d4fa3", tag:"Faith tour · 6 days", route:"İzmir · Pergamum · Sardis · Pamukkale · Ephesus · Kuşadası",
+ {id:"seven", cat:"faith", photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Acropolis_-_Bergama_%28Pergamon%29_-_Turkey_-_10_%285747249729%29.jpg/1280px-Acropolis_-_Bergama_%28Pergamon%29_-_Turkey_-_10_%285747249729%29.jpg|Theatre and acropolis of ancient Pergamum", name:"Seven Churches of Revelation", days:6, nights:5, price:899, color:"#1d4fa3", tag:"Faith tour · 6 days", route:"İzmir · Pergamum · Sardis · Pamukkale · Ephesus · Kuşadası",
   blurb:"All seven churches addressed in the Book of Revelation, in one unhurried private journey — from Smyrna and Pergamum to Laodicea and Ephesus.",
   days_:["Arrival in İzmir, then Smyrna — home of Bishop Polycarp — and Pergamum: the Red Basilica, Trajan's Temple, the steep theatre and the Asklepion healing center.","Thyatira, the purple-dye trading town; Sardis with its Temple of Artemis, gymnasium and synagogue; and Philadelphia's Byzantine basilica remains. Overnight in Pamukkale.","Hierapolis, linked to the Apostle Philip, and the white travertine terraces of Pamukkale; then Laodicea, the 'lukewarm' church of Revelation 3, with its colonnaded streets. Overnight in Kuşadası.","Full day in Ephesus: marble streets, the Library of Celsus, the Great Theatre of Acts 19, the Double Church of the Virgin Mary, the Basilica of St. John and the Ephesus Museum, plus the House of the Virgin Mary.","Leisure day on the Aegean coast in Kuşadası — shop, rest or add an optional excursion.","Breakfast and private transfer to İzmir airport."],
   inc:["Airport welcome & departure transfer","All tours and transfers private","Licensed English-speaking guide","All entrance fees on the itinerary","5 nights in 4–5★ hotels","5 breakfasts, 4 lunches, 5 dinners"], exc:["International & domestic flights","Hotel minibar","Tips for guides and drivers","Meals not listed"]},
- {id:"ephesus", photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Ephesus_Celsus_Library_Fa%C3%A7ade.jpg/1280px-Ephesus_Celsus_Library_Fa%C3%A7ade.jpg|The Library of Celsus in Ephesus", name:"Ephesus & House of the Virgin Mary", days:4, nights:3, price:990, color:"#13979a", tag:"Faith tour · 4 days", route:"İzmir · Selçuk · Ephesus · Şirince · Kuşadası",
+ {id:"ephesus", cat:"faith", photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Ephesus_Celsus_Library_Fa%C3%A7ade.jpg/1280px-Ephesus_Celsus_Library_Fa%C3%A7ade.jpg|The Library of Celsus in Ephesus", name:"Ephesus & House of the Virgin Mary", days:4, nights:3, price:990, color:"#13979a", tag:"Faith tour · 4 days", route:"İzmir · Selçuk · Ephesus · Şirince · Kuşadası",
   blurb:"The city where Paul preached for three years and where tradition says Mary spent her last days — explored in depth, with time to reflect.",
   days_:["Private welcome at İzmir airport and transfer to your Aegean hotel in Kuşadası. Evening at leisure.","Ancient Ephesus with your guide: Curetes Street, the Library of Celsus, the Great Theatre where the crowd cried 'Great is Artemis', and the Terrace Houses. Afternoon at the House of the Virgin Mary on Mount Koressos.","Basilica of St. John on Ayasuluk Hill, the Ephesus Museum and the Temple of Artemis site; lunch and local tastings in the hillside village of Şirince.","Breakfast and private transfer to İzmir airport."],
   inc:["Airport welcome & departure transfer","Private vehicle and driver","Licensed English-speaking guide","All entrance fees on the itinerary","3 nights in a 4–5★ hotel","Daily breakfast, lunches on tour days"], exc:["International & domestic flights","Tips for guides and drivers","Personal shopping","Meals not listed"]},
- {id:"cappa", photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Cappadocia_balloon_trip%2C_Ortahisar_Castle_%2811893715185%29.jpg/1280px-Cappadocia_balloon_trip%2C_Ortahisar_Castle_%2811893715185%29.jpg|Balloons above Cappadocia", name:"Cappadocia Balloons & Cave Churches", days:3, nights:2, price:null, color:"#d8402f", tag:"Add-on · 3 days", route:"Kayseri / Nevşehir · Göreme · Ürgüp · Derinkuyu",
+ {id:"cappa", cat:"addon", photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Cappadocia_balloon_trip%2C_Ortahisar_Castle_%2811893715185%29.jpg/1280px-Cappadocia_balloon_trip%2C_Ortahisar_Castle_%2811893715185%29.jpg|Balloons above Cappadocia", name:"Cappadocia Balloons & Cave Churches", days:3, nights:2, price:null, color:"#d8402f", tag:"Add-on · 3 days", route:"Kayseri / Nevşehir · Göreme · Ürgüp · Derinkuyu",
   blurb:"Float over fairy chimneys at sunrise, then step inside rock-cut churches and underground cities where early Christians hid from persecution.",
   days_:["Arrival and transfer to your cave hotel. Sunset over Rose Valley.","Sunrise hot-air balloon flight, Göreme Open-Air Museum's frescoed churches, Uçhisar castle and a pottery workshop in Avanos.","Derinkuyu underground city, then transfer to the airport or on to your next tour."],
   inc:["Hot-air balloon flight","Cave hotel stay","Private guide & transfers","Entrance fees"], exc:["Flights","Tips"]},
- {id:"ist", photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Hagia_Sophia_%28228968325%29.jpeg/1280px-Hagia_Sophia_%28228968325%29.jpeg|Hagia Sophia in Istanbul", name:"Istanbul: Hagia Sophia to the Grand Bazaar", days:4, nights:3, price:null, color:"#c48a12", tag:"Add-on · 4 days", route:"Sultanahmet · Bosphorus · Grand Bazaar · Chora",
+ {id:"ist", cat:"addon", photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Hagia_Sophia_%28228968325%29.jpeg/1280px-Hagia_Sophia_%28228968325%29.jpeg|Hagia Sophia in Istanbul", name:"Istanbul: Hagia Sophia to the Grand Bazaar", days:4, nights:3, price:null, color:"#c48a12", tag:"Add-on · 4 days", route:"Sultanahmet · Bosphorus · Grand Bazaar · Chora",
   blurb:"Byzantine Constantinople and Ottoman Istanbul — great churches, palaces, a Bosphorus cruise and the bazaars every traveler dreams of shopping.",
   days_:["Arrival and welcome dinner in the old city.","Hagia Sophia, the Blue Mosque, the Hippodrome, the Basilica Cistern and Topkapı Palace.","Chora Church mosaics, a Bosphorus cruise between two continents and the Spice Bazaar tasting walk.","Grand Bazaar shopping with your guide's trusted shops, then airport transfer."],
   inc:["Central 4–5★ hotel","Private guide & transfers","Bosphorus cruise","Food tasting stops"], exc:["Flights","Tips","Shopping"]}
@@ -354,7 +466,7 @@ function totals(){const sch=schedule(),n=sch.length,p=discPct(n);let sub=0,tba=0
 function seasonOf(d){const m=d.getMonth()+1;return CONFIG.seasons.find(s=>s.months.includes(m))}
 
 function renderTours(){
- $("#tourList").innerHTML=TOURS.map(t=>`<article class="tk"><div class="art">${ART[t.id]}${t.photo?`<img loading="lazy" src="${t.photo.split("|")[0]}" alt="${esc(t.photo.split("|")[1])}" onerror="this.remove()">`:""}<span class="tag">${esc(t.tag)}</span></div><div class="body">
+ $("#tourList").innerHTML=TOURS.map(t=>`<article class="tk" id="tour-${t.id}" data-cat="${t.cat}"><div class="art">${ART[t.id]}${t.photo?`<img loading="lazy" src="${t.photo.split("|")[0]}" alt="${esc(t.photo.split("|")[1])}" onerror="this.remove()">`:""}<span class="tag">${esc(t.tag)}</span><span class="badges"><span>Land</span><span class="air">+ Air optional</span></span></div><div class="body">
   <h3>${esc(t.name)}</h3><div class="meta"><span>${t.days} days · ${t.nights} nights</span><span>${esc(t.route)}</span></div><p style="margin:0">${esc(t.blurb)}</p>
   <details><summary>Day-by-day itinerary</summary><ol>${t.days_.map(d=>`<li>${esc(d)}</li>`).join("")}</ol></details>
   <details><summary>Included &amp; not included</summary><ul class="inc">${t.inc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="small muted" style="margin:0 0 10px">Not included: ${t.exc.map(esc).join(", ")}.</p></details>
@@ -471,6 +583,37 @@ $("#cform").addEventListener("submit",e=>{e.preventDefault();const v=id=>$("#"+i
  ok.style.display="block";ok.innerHTML=`Your message is ready. <a class="btn red" style="margin:8px 0" href="mailto:${CONFIG.email}?subject=${encodeURIComponent("Tour question from "+v("cn"))}&body=${encodeURIComponent(body)}">Open in my email app</a><br><span class="small">Or send it to <b>${CONFIG.email}</b> — or tap WhatsApp on the left.</span>`});
 const wa=encodeURIComponent("Hello Anatolian Express! I'd like to ask about your Türkiye tours.");
 $("#waLink").href=`https://wa.me/${CONFIG.phone.slice(1)}?text=${wa}`;$("#smsLink").href=`sms:${CONFIG.phone}?&body=${wa}`;
+// views: home / pastors
+function route(){const h=decodeURIComponent(location.hash.slice(1)),p=h==="pastors"||h.startsWith("pastors-");
+ document.querySelectorAll("[data-v=home]").forEach(e=>e.hidden=p);$("#pastors").hidden=!p;
+ document.querySelectorAll(".nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#pastors"&&p));
+ const el=h&&document.getElementById(h);if(el&&h!=="pastors")requestAnimationFrame(()=>el.scrollIntoView());else window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+// tour filters
+function setFilter(f){document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));document.querySelectorAll(".tk").forEach(c=>c.hidden=!(f==="all"||c.dataset.cat===f))}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setFilter(b.dataset.f)});
+document.querySelectorAll(".catbar [data-cat]").forEach(a=>a.addEventListener("click",()=>{const c=a.dataset.cat;if(c==="seven"||c==="ephesus"){setFilter("all");setTimeout(()=>{const t=$("#tour-"+c);t.scrollIntoView({block:"center"});t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),1600)},60)}else setFilter(c)}));
+// hero slider
+{const box=$("#slides"),dots=[...document.querySelectorAll("#dots button")],n=dots.length;let cur=0,timer=null;
+ const go=i=>{cur=(i+n)%n;box.scrollTo({left:cur*box.clientWidth})};
+ const mark=()=>{cur=Math.round(box.scrollLeft/Math.max(1,box.clientWidth));dots.forEach((d,i)=>d.setAttribute("aria-current",i===cur))};
+ box.addEventListener("scroll",()=>{clearTimeout(box._t);box._t=setTimeout(mark,80)});mark();
+ $("#sPrev").onclick=()=>{go(cur-1);stop()};$("#sNext").onclick=()=>{go(cur+1);stop()};
+ dots.forEach((d,i)=>d.onclick=()=>{go(i);stop()});
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const start=()=>{if(!reduce&&!timer)timer=setInterval(()=>{if(!document.hidden&&!$("#home").hidden)go(cur+1)},7000)};
+ const stop=()=>{clearInterval(timer);timer=null};
+ $(".hero").addEventListener("pointerenter",stop);$(".hero").addEventListener("pointerleave",start);$(".hero").addEventListener("focusin",stop);box.addEventListener("touchstart",stop,{passive:true});
+ document.addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea,select"))return;const r=$(".hero").getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||$("#home").hidden)return;if(e.key==="ArrowRight"){go(cur+1);stop()}if(e.key==="ArrowLeft"){go(cur-1);stop()}});
+ addEventListener("resize",()=>box.scrollTo({left:cur*box.clientWidth,behavior:"instant"}));start();
+ document.querySelectorAll("[data-addslide]").forEach(b=>b.addEventListener("click",()=>{addTour(b.dataset.addslide);openCart()}));}
+// church group form
+$("#gform").addEventListener("submit",e=>{e.preventDefault();const v=id=>$("#"+id).value.trim(),ok=$("#gok");ok.style.display="block";
+ if(!v("gn")||!/^\S+@\S+\.\S+$/.test(v("ge"))){ok.textContent="Please add your name and a valid email so we can send your plan.";return}
+ const ints=[...document.querySelectorAll("#gi input:checked")].map(i=>i.value).join(", ")||"open to suggestions";
+ const body=`CHURCH GROUP PLAN REQUEST\nName: ${v("gn")}\nChurch: ${v("gc")}\nEmail: ${v("ge")}\nPhone: ${v("gp")}\nGroup size: ${v("gs")}\nSeason: ${v("gw")}\nLength: ${v("gl")}\nFlights: ${v("gf")}\nInterested in: ${ints}\n\n${v("gm")}`;
+ ok.innerHTML=`Your request is ready to send:<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><a class="btn red" href="mailto:${CONFIG.email}?subject=${encodeURIComponent("Church group plan — "+(v("gc")||v("gn")))}&body=${encodeURIComponent(body)}">Send by email</a><a class="btn tq" href="https://wa.me/${CONFIG.phone.slice(1)}?text=${encodeURIComponent(body)}" target="_blank" rel="noopener">Send on WhatsApp</a></div><span class="small">If nothing opens, email <b>${CONFIG.email}</b> or text <b>${CONFIG.phoneShow}</b>.</span>`});
+
 }
 </script>
 </body>
