@@ -136,7 +136,7 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
   <h2>One agency, the whole journey</h2>
   <p style="max-width:70ch;opacity:.92">Anatolian Express and our local partners in Türkiye — licensed guides, hand-picked hotels and private drivers — take care of every detail as one package, so all you bring is your passport and your curiosity.</p>
   <div class="grid">
-    <div class="it"><svg viewBox="0 0 40 40" fill="none" stroke="#ffd36b" stroke-width="2.4"><path d="M4 24l32-12-4 8-14 6-6 8-2-6z"/></svg><h3>US ⇄ Türkiye flights</h3><p>We search and book your round-trip flights. Quoted separately from tour packages, since fares move with season and date.</p></div>
+    <div class="it"><svg viewBox="0 0 40 40" fill="none" stroke="#ffd36b" stroke-width="2.4"><path d="M4 24l32-12-4 8-14 6-6 8-2-6z"/></svg><h3>US ⇄ Türkiye flights</h3><p>Already have tickets? Great — we just meet you. Or let us search and book your round-trip flights, quoted separately since fares move with season and date.</p></div>
     <div class="it"><svg viewBox="0 0 40 40" fill="none" stroke="#ffd36b" stroke-width="2.4"><path d="M6 34V12l14-6 14 6v22M14 34v-8h12v8M12 16h4M24 16h4"/></svg><h3>Hotel reservations</h3><p>Comfortable 4–5 star stays in İzmir, Pamukkale, Kuşadası, Cappadocia cave hotels and central Istanbul.</p></div>
     <div class="it"><svg viewBox="0 0 40 40" fill="none" stroke="#ffd36b" stroke-width="2.4"><rect x="8" y="6" width="24" height="16" rx="2"/><path d="M14 22v12M26 22v12M12 12h16"/></svg><h3>Airport welcome</h3><p>A representative waits at arrivals holding your name, then drives you straight to your hotel.</p></div>
     <div class="it"><svg viewBox="0 0 40 40" fill="none" stroke="#ffd36b" stroke-width="2.4"><path d="M4 26h32v-8l-6-8H10l-6 8z"/><circle cx="12" cy="28" r="4"/><circle cx="28" cy="28" r="4"/></svg><h3>Private transfers</h3><p>Every road and every site visit in your own air-conditioned vehicle with a professional driver.</p></div>
@@ -219,7 +219,7 @@ html{scroll-padding-top:76px;scroll-behavior:smooth}
   <div class="tiers"><div class="tier"><b>0%</b>1 tour</div><div class="tier"><b>10%</b>2 tours</div><div class="tier"><b>15%</b>3 tours</div><div class="tier hi"><b>20%</b>4 tours</div><div class="tier"><b>+5%</b>every tour after</div></div>
   <div class="notes">
     <div><h3>Seasonal package prices</h3><p class="muted">Listed prices are per person, starting rates. Package prices change with the time of year — hotel and balloon rates peak in spring, early summer and autumn. Your exact price is confirmed for your dates before you pay.</p></div>
-    <div><h3>Flights are separate</h3><p class="muted">International flights between the US and Türkiye are not part of the package price. We quote them for your dates and home airport; fares also rise and fall by season and how early you book.</p></div>
+    <div><h3>Flights are separate</h3><p class="muted">International flights are never part of the package price. Before booking you choose: buy your own tickets, or have us book them with a separate quote for your dates and home airport — fares rise and fall by season and how early you book.</p></div>
     <div><h3>Pay the way you prefer</h3><p class="muted">Credit or debit card through Stripe's secure checkout, or a bank transfer (ACH or wire) to our Wise USD account. Sales are handled by Tradefleet LLC, a Wyoming company.</p></div>
   </div>
 </div></section>
@@ -289,6 +289,7 @@ form .f{margin-bottom:12px}
 .nudge{margin:10px 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--red) 12%,transparent);font-weight:600;font-size:14px}
 .steps .f{margin-bottom:10px}.pm{display:grid;gap:8px;margin:8px 0 12px}
 .pm label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-weight:600;cursor:pointer}
+.flc{margin:14px 0 4px;padding:14px;border-radius:14px;border:2px solid var(--cob)}.flc.need{border-color:var(--red)}.flc .pm{margin-bottom:0}
 .pm input{width:20px;min-height:20px;height:20px;margin-top:2px}.pm small{display:block;font-weight:400;color:var(--mut)}
 .conf pre{white-space:pre-wrap;background:var(--bg2);padding:12px;border-radius:10px;font-size:13px;max-height:220px;overflow:auto}
 .conf .acts{display:grid;gap:8px;margin-top:12px}
@@ -341,11 +342,11 @@ const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
 const fmt=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
 const T=id=>TOURS.find(t=>t.id===id);
 const today=new Date();today.setHours(0,0,0,0);
-let S={arrive:iso(addD(today,45)),chain:true,items:[],view:null};
+let S={arrive:iso(addD(today,45)),chain:true,items:[],view:null,flight:""};
 try{const s=JSON.parse(localStorage.getItem("ae_cart")||"null");if(s&&Array.isArray(s.items)){S={...S,...s}}}catch(e){}
 if(parse(S.arrive)<today)S.arrive=iso(addD(today,30));
 const vd=parse(S.arrive);S.view=[vd.getFullYear(),vd.getMonth()];
-const save=()=>{try{localStorage.setItem("ae_cart",JSON.stringify({arrive:S.arrive,chain:S.chain,items:S.items}))}catch(e){}};
+const save=()=>{try{localStorage.setItem("ae_cart",JSON.stringify({arrive:S.arrive,chain:S.chain,items:S.items,flight:S.flight}))}catch(e){}};
 let uid=Date.now();
 const discPct=n=>n>=2?10+5*(n-2):0;
 function schedule(){let cur=parse(S.arrive);return S.items.map(it=>{const t=T(it.id);let st=S.chain?cur:parse(it.start||S.arrive);if(st<today)st=today;const en=addD(st,t.days-1);if(S.chain)cur=en;return {...it,t,st,en}})}
@@ -381,6 +382,8 @@ function renderLegs(){
   <div class="ctr"><div><label for="s${x.k}">Start date</label><input type="date" id="s${x.k}" data-st="${x.k}" value="${iso(x.st)}" min="${iso(today)}" ${S.chain?"disabled":""}></div><div><label for="p${x.k}">Travelers</label><input type="number" id="p${x.k}" data-px="${x.k}" min="1" max="40" value="${x.pax}"></div><div class="small" style="padding-bottom:10px;font-weight:800">${x.t.price!=null?money(x.t.price*x.pax):"Quote"}</div></div></div>`).join(""):`<div class="empty">No tours yet. Add one below or from the tour cards above.</div>`;
  const t=totals();$("#tripSum").innerHTML=sch.length?`Trip: <b>${fmt(sch[0].st)}</b> to <b>${fmt(sch.reduce((a,x)=>x.en>a?x.en:a,sch[0].en))}</b> · ${t.n} tour${t.n>1?"s":""} · ${t.p?`<span class="save">${t.p}% combo discount</span>`:"add a second tour to save 10%"}`:"";
 }
+const FL={own:"I have my own flight tickets",agency:"Anatolian Express books my flights"};
+function flightBox(){return `<div class="flc" id="flc"><b>Your international flights</b><p class="small muted" style="margin:2px 0 8px">Please choose one before booking — flights are never added to the tour price.</p><div class="pm"><label><input type="radio" name="fl" value="own" ${S.flight==="own"?"checked":""}><span>${FL.own}<small>You buy your own US ⇄ Türkiye tickets. We just need your arrival details to meet you at the airport.</small></span></label><label><input type="radio" name="fl" value="agency" ${S.flight==="agency"?"checked":""}><span>${FL.agency}<small>We find and book the best fares for your dates and send a separate flight quote. Fares vary by season.</small></span></label></div></div>`}
 function renderCart(){
  const t=totals();$("#cartCount").textContent=t.n;
  document.querySelectorAll("[data-added]").forEach(e=>{const c=S.items.filter(i=>i.id===e.dataset.added).length;e.textContent=c?`✓ In trip${c>1?" ×"+c:""}`:""});
@@ -389,8 +392,8 @@ function renderCart(){
  if(!t.n){$("#dBody").innerHTML=`<div class="empty">Your cart is empty.<br><br><a class="btn" href="#tours" data-close>Browse tours</a></div>`;$("#dFoot").innerHTML="";return}
  $("#dBody").innerHTML=t.sch.map(x=>`<div class="ci"><div><b>${esc(x.t.name)}</b><div class="small muted">${fmt(x.st)} → ${fmt(x.en)}</div><div class="q">Travelers <button data-dec="${x.k}" aria-label="Fewer travelers">−</button><b>${x.pax}</b><button data-inc="${x.k}" aria-label="More travelers">+</button> <button data-rm="${x.k}" aria-label="Remove tour" style="width:auto;padding:0 10px">Remove</button></div></div><div class="amt">${x.t.price!=null?money(x.t.price*x.pax):"Quote"}<div class="small muted" style="font-weight:400">${x.t.price!=null?money(x.t.price)+" × "+x.pax:"price on request"}</div></div></div>`).join("")+
   `<p class="small muted">Dates follow your trip planner. <a href="#planner" data-close>Change dates</a></p>`+
-  (t.n===1?`<div class="nudge">Add one more tour to unlock 10% off your whole package.</div>`:`<div class="nudge" style="background:color-mix(in srgb,var(--tq) 14%,transparent)">${t.p}% combo discount applied. Add another tour to reach ${t.p+5}%.</div>`);
- $("#dFoot").innerHTML=`<div class="tot"><span>Tour packages</span><span class="r">${money(t.sub)}</span>${t.p?`<span class="save">Combo discount (${t.p}%)</span><span class="r save">−${money(t.off)}</span>`:""}${t.tba?`<span>${t.tba} tour${t.tba>1?"s":""} priced on request</span><span class="r">quote${t.p?` −${t.p}%`:""}</span>`:""}<span>International flights</span><span class="r">quoted separately</span><b>Estimated total</b><span class="r big">${money(t.total)}</span></div>
+  (t.n===1?`<div class="nudge">Add one more tour to unlock 10% off your whole package.</div>`:`<div class="nudge" style="background:color-mix(in srgb,var(--tq) 14%,transparent)">${t.p}% combo discount applied. Add another tour to reach ${t.p+5}%.</div>`)+flightBox();
+ $("#dFoot").innerHTML=`<div class="tot"><span>Tour packages</span><span class="r">${money(t.sub)}</span>${t.p?`<span class="save">Combo discount (${t.p}%)</span><span class="r save">−${money(t.off)}</span>`:""}${t.tba?`<span>${t.tba} tour${t.tba>1?"s":""} priced on request</span><span class="r">quote${t.p?` −${t.p}%`:""}</span>`:""}<span>International flights</span><span class="r">${S.flight==="own"?"your own tickets":S.flight==="agency"?"separate quote":"choose above"}</span><b>Estimated total</b><span class="r big">${money(t.total)}</span></div>
  <p class="small muted" style="margin:6px 0 10px">Starting rates; your final seasonal price is confirmed for your dates before you pay.</p><button class="btn red" id="goCk" style="width:100%">Continue to booking</button>`;
 }
 let mode="cart", order=null;
@@ -401,16 +404,15 @@ function renderCheckout(){
   <div class="f"><label for="ke">Email</label><input id="ke" type="email" autocomplete="email" required></div>
   <div class="f"><label for="kp">Mobile / WhatsApp</label><input id="kp" type="tel" autocomplete="tel" required></div>
   <div class="f"><label for="ks">Home state / city</label><input id="ks" autocomplete="address-level1"></div>
-  <label class="sw"><input type="checkbox" id="kf" checked> Quote my round-trip flights too</label>
-  <div class="f" id="kfw"><label for="ka">Departure airport</label><input id="ka" placeholder="e.g. Dallas (DFW)"></div>
+  <div class="flc"><b>Flights: ${S.flight==="own"?FL.own:FL.agency}</b> <button type="button" class="btn ghost" id="chgFl" style="min-height:34px;padding:4px 12px;font-size:13px;margin-left:6px">Change</button>
+  ${S.flight==="own"?`<p class="small muted" style="margin:6px 0">Optional now — you can also send these later. We use them to meet you at arrivals.</p><div class="f"><label for="ka">Arrival airport in Türkiye</label><select id="ka"><option>İzmir (ADB)</option><option>Istanbul (IST)</option><option>Istanbul Sabiha Gökçen (SAW)</option><option>Kayseri (ASR)</option><option>Nevşehir (NAV)</option><option>Not sure yet</option></select></div><div class="f"><label for="kfn">Arrival flight number &amp; time</label><input id="kfn" placeholder="e.g. TK 33, Apr 18 at 10:40"></div><div class="f" style="margin:0"><label for="kfd">Departure flight number &amp; time</label><input id="kfd" placeholder="e.g. TK 34, Apr 28 at 14:05"></div>`:`<div class="f" style="margin-top:8px"><label for="ka">US departure airport</label><input id="ka" placeholder="e.g. Dallas (DFW)"></div><div class="f"><label for="kfc">Cabin</label><select id="kfc"><option>Economy</option><option>Premium economy</option><option>Business</option></select></div><label class="sw" style="margin:0"><input type="checkbox" id="kfx"> My dates are flexible by a day or two for a better fare</label>`}</div>
   <div class="f"><label for="kh">Hotel preference</label><select id="kh"><option>4★ comfort</option><option>5★ luxury</option><option>Boutique / cave hotels</option></select></div>
   <div class="f"><label for="kx">Notes (dietary needs, mobility, church group, special dates)</label><textarea id="kx" rows="3"></textarea></div>
   <b>Payment method</b><div class="pm"><label><input type="radio" name="pay" value="card" checked><span>Credit / debit card<small>Secure Stripe checkout. Visa, Mastercard, Amex, Apple Pay.</small></span></label><label><input type="radio" name="pay" value="wise"><span>Bank transfer (ACH / wire)<small>To our Wise USD business account.</small></span></label></div>
   <div class="err" id="kerr"></div></form>`;
  $("#dFoot").innerHTML=`<div class="tot"><span>${t.n} tour${t.n>1?"s":""}${t.p?` · ${t.p}% off`:""}</span><span class="r big">${money(t.total)}</span></div><div style="display:flex;gap:10px;margin-top:10px"><button class="btn ghost" id="back">Back</button><button class="btn red" id="place" style="flex:1">Request booking</button></div>`;
- $("#kf").onchange=e=>$("#kfw").style.display=e.target.checked?"":"none";
 }
-function summary(o){const t=o.t;return [`ANATOLIAN EXPRESS — BOOKING REQUEST ${o.ref}`,`Lead traveler: ${o.name}`,`Email: ${o.email} · Phone: ${o.phone}${o.state?` · ${o.state}`:""}`,``,...t.sch.map((x,i)=>`${i+1}. ${x.t.name} — ${fmt(x.st)} to ${fmt(x.en)} — ${x.pax} traveler(s) — ${x.t.price!=null?money(x.t.price*x.pax):"price on request"}`),``,`Tour packages: ${money(t.sub)}`,t.p?`Combo discount ${t.p}%: -${money(t.off)}`:"",`Estimated total: ${money(t.total)}${t.tba?` + quote for ${t.tba} tour(s)`:""}`,`Flights: ${o.flights?`please quote from ${o.airport||"my nearest airport"}`:"not needed"}`,`Hotels: ${o.hotel}`,`Payment: ${o.pay==="card"?"Card via Stripe":"Bank transfer via Wise"}`,o.notes?`Notes: ${o.notes}`:""].filter(l=>l!=="").join("\n")}
+function summary(o){const t=o.t;return [`ANATOLIAN EXPRESS — BOOKING REQUEST ${o.ref}`,`Lead traveler: ${o.name}`,`Email: ${o.email} · Phone: ${o.phone}${o.state?` · ${o.state}`:""}`,``,...t.sch.map((x,i)=>`${i+1}. ${x.t.name} — ${fmt(x.st)} to ${fmt(x.en)} — ${x.pax} traveler(s) — ${x.t.price!=null?money(x.t.price*x.pax):"price on request"}`),``,`Tour packages: ${money(t.sub)}`,t.p?`Combo discount ${t.p}%: -${money(t.off)}`:"",`Estimated total: ${money(t.total)}${t.tba?` + quote for ${t.tba} tour(s)`:""}`,`Flights: ${o.fl==="own"?`customer has own tickets — arrival ${o.airport}${o.fin?`, ${o.fin}`:""}${o.fout?` · departure ${o.fout}`:""}`:`please book & quote from ${o.airport}, ${o.cabin}${o.flex?", flexible dates":""}`}`,`Hotels: ${o.hotel}`,`Payment: ${o.pay==="card"?"Card via Stripe":"Bank transfer via Wise"}`,o.notes?`Notes: ${o.notes}`:""].filter(l=>l!=="").join("\n")}
 function renderConfirm(){
  const o=order,txt=summary(o),w=CONFIG.wise;$("#dTitle").textContent="Request ready";
  const wiseRows=[["Account holder",w.holder],["Bank",w.bank],["Routing (ACH)",w.routing],["Account number",w.account],["SWIFT/BIC",w.swift]].filter(r=>r[1]);
@@ -441,14 +443,17 @@ document.addEventListener("click",e=>{
  const up=e.target.closest("[data-up]");if(up){const i=S.items.findIndex(x=>x.k==up.dataset.up);if(i>0){[S.items[i-1],S.items[i]]=[S.items[i],S.items[i-1]]}all();return}
  const inc=e.target.closest("[data-inc],[data-dec]");if(inc){const k=inc.dataset.inc||inc.dataset.dec,it=S.items.find(x=>x.k==k);it.pax=Math.max(1,Math.min(40,it.pax+(inc.dataset.inc?1:-1)));all();return}
  if(e.target.closest("[data-close]")){closeCart();return}
- if(e.target.id==="goCk"){mode="ck";drawer();return}
+ if(e.target.id==="goCk"){if(!S.flight){const b=$("#flc");b.classList.add("need");b.scrollIntoView({block:"center",behavior:"smooth"});return}mode="ck";drawer();return}
+ if(e.target.id==="chgFl"){mode="cart";drawer();setTimeout(()=>$("#flc")?.scrollIntoView({block:"center"}),50);return}
  if(e.target.id==="back"){mode="cart";drawer();return}
  if(e.target.id==="place"){const v=id=>$("#"+id).value.trim(),em=v("ke");if(!v("kn")||!/^\S+@\S+\.\S+$/.test(em)||!v("kp")){$("#kerr").textContent="Please add your name, a valid email and a phone number.";return}
-  const n=new Date();order={ref:"AE-"+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate())+"-"+Math.random().toString(36).slice(2,6).toUpperCase(),name:v("kn"),email:em,phone:v("kp"),state:v("ks"),flights:$("#kf").checked,airport:v("ka"),hotel:$("#kh").value,notes:v("kx"),pay:document.querySelector("[name=pay]:checked").value,t:totals()};mode="done";drawer();return}
+  if(S.flight==="agency"&&!v("ka")){$("#kerr").textContent="Please tell us which US airport you will fly from.";return}
+  const n=new Date();order={ref:"AE-"+String(n.getFullYear()).slice(2)+pad(n.getMonth()+1)+pad(n.getDate())+"-"+Math.random().toString(36).slice(2,6).toUpperCase(),name:v("kn"),email:em,phone:v("kp"),state:v("ks"),fl:S.flight,airport:$("#ka").value.trim(),fin:$("#kfn")?.value.trim()||"",fout:$("#kfd")?.value.trim()||"",cabin:$("#kfc")?.value||"",flex:!!$("#kfx")?.checked,hotel:$("#kh").value,notes:v("kx"),pay:document.querySelector("[name=pay]:checked").value,t:totals()};mode="done";drawer();return}
  if(e.target.id==="cpy"){navigator.clipboard?.writeText($("#sumTxt").textContent).then(()=>e.target.textContent="Copied ✓",()=>e.target.textContent="Select the text above to copy");return}
  if(e.target.id==="newTrip"){S.items=[];order=null;mode="cart";all();closeCart();return}
 });
 document.addEventListener("change",e=>{
+ if(e.target.name==="fl"){S.flight=e.target.value;save();renderCart();return}
  const st=e.target.dataset.st,px=e.target.dataset.px;
  if(st&&e.target.value){S.items.find(x=>x.k==st).start=e.target.value;all()}
  if(px){S.items.find(x=>x.k==px).pax=Math.max(1,Math.min(40,+e.target.value||1));all()}
